@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Product list with cart</title>
+
+  <style>
+body {
+  background: #fdf4f0;
+  font-family: 'Red Hat Text', sans-serif;
+}
+
+#desserts {
+  padding: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 1200px;
+  height: 1000px;
+  gap: 20px;
+}
+
+.container {
+padding-left: 40px;
+padding-top: 40px;
+}
+
+.column {
+display: flex;
+flex-direction: column;
+}
+.width {
+width: 350px;
+border-radius: 30px;
+}
+#desserts {
+transition: opacity 0.3s ease;
+}
+
+    #desserts.hidden {
+opacity: 0;
+pointer-events: none;
+}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <button id="btn"
+      style="width: 200px; height: 50px; border: none; background-color: white; font-size: 30px;">Desserts</button>
+  </div>
+  <div id="desserts"></div>
+
+  <script>
+    const url = "./data.json";
+    const desserts = document.getElementById("desserts");
+    const btn = document.getElementById("btn");
+
+    let isVisible = false;
+    let isaddNewMenu = false;
+
+    async function addNewMenu() {
+      if (isaddNewMenu) return; 
+
+      const response = await fetch(url);
+      const data = await response.json();
+      const cakesMore = data.slice(0, 10);
+
+      for (let i = 0; i < cakesMore.length; i++) {
+        let menu = document.createElement("div");
+        menu.innerHTML = `
+          <div class="column">
+            <img src="${cakesMore[i].image.desktop}" class="width">
+            <h1>${cakesMore[i].name}</h1>
+            <p>${cakesMore[i].category}</p>
+            <p>${cakesMore[i].price}</p>
+          </div>
+        `;
+        desserts.appendChild(menu);
+      }
+      
+
+      isLoaded = true;
+    }
+
+    btn.addEventListener("click", async () => {
+      if (!isVisible) {
+        // Показываем
+        await addNewMenu();
+        desserts.classList.remove("hidden");
+        isVisible = true;
+      } else {
+        // Скрываем
+        desserts.classList.add("hidden");
+        isVisible = false;
+      }
+    });
+  </script>
+</body>
+
+</html>
